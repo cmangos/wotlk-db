@@ -47754,6 +47754,8 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 ('2913402','29134','6','0','100','0','0','0','0','0','0','0','11','53273','0','0','0','0','0','0','0','0','0','0','Brown Rabbit - Cast Decoy Explosive on Death'),
 ('2913403','29134','6','0','100','0','0','0','0','0','0','0','41','2000','0','0','0','0','0','0','0','0','0','0','Brown Rabbit - Despawn on Death'),
 -- Scrapbot (29561) - NSR
+-- Herbalism Flower 29888
+('2988801','29888','1','0','100','0','400','2300','0','0','0','0','11','49801','0','0','41','8500','0','0','0','0','0','0','Herbalism Flower - Cast BOTM - Flowery Brew - Grow and Despawn on OOC Timer'),
 -- Skybreaker Cloudbuster 30470
 ('3047001','30470','11','0','100','0','0','0','0','0','0','0','53','20903','0','0','0','0','0','0','0','0','0','0','Skybreaker Cloudbuster - START_RELAY_SCRIPT on Spawn'),
 ('3047002','30470','1','0','100','1','10000','10000','1000','1000','0','0','53','20904','0','0','0','0','0','0','0','0','0','0','Skybreaker Cloudbuster - START_RELAY_SCRIPT on OOC timer'),
