@@ -344,8 +344,8 @@ INSERT INTO `creature_template_addon` (`entry`, `mount`, `stand_state`, `sheath_
 (36494,0,0,1,0,0,0,'68792'),
 (36495,0,0,1,0,0,0,NULL),
 (36658,0,0,1,0,0,0,NULL),
-(36661,0,50331648,1,0,0,0,NULL),
-(36794,0,50331648,1,0,0,0,NULL),
+(36661,0,0,1,0,0,0,NULL),
+(36794,0,0,1,0,0,0,NULL),
 (36830,0,0,1,0,38,0,NULL),
 (36874,0,0,1,0,0,0,NULL),
 (36886,0,0,1,0,0,0,NULL),
@@ -408,6 +408,10 @@ INSERT INTO `creature_addon` (`guid`, `mount`, `stand_state`, `sheath_state`, `p
 (@CGUID+160,0,0,1,0,0,0,45104),
 (@CGUID+162,0,0,1,0,0,0,45104),
 (@CGUID+274,0,1,1,0,0,0,NULL);
+
+INSERT INTO creature_spawn_data (guid, Id) VALUES
+(@CGUID+114, 20056), -- fly & run on
+(@CGUID+168, 20056); -- fly & run on
 
 -- Alliance / Horde dependent spawn
 DELETE FROM creature_conditional_spawn WHERE guid IN (@CGUID+274);
