@@ -32825,7 +32825,7 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 -- Central Lightning Forge 30211
 ('3021101','30211','8','0','100','1','56275','-1','0','0','0','0','11','56274','0','0','11','46419','0','0','0','0','0','0','Central Lightning Forge - Cast Cosmetic - Low Poly Fire and Cosmetic - Explosion on Spell Hit'),
 -- South Lightning Forge 30212
-('3021201','30212','8','0','100','1','56275','-1','0','0','0','0','11','56274','0','0','11','46419','0','0','0','0','0','0','Central Lightning Forge - Cast Cosmetic - Low Poly Fire and Cosmetic - Explosion on Spell Hit'),
+('3021201','30212','8','0','100','1','56275','-1','0','0','0','0','11','56274','0','0','11','46419','0','0','0','0','0','0','South Lightning Forge - Cast Cosmetic - Low Poly Fire and Cosmetic - Explosion on Spell Hit'),
 -- Stormforged Infiltrator 30222
 ('3022201','30222','11','0','100','0','0','0','0','0','0','0','11','18950','0','32','0','0','0','0','0','0','0','0','Stormforged Infiltrator - Cast Invisibility and Stealth Detection on Spawn'),
 -- Dun Niffelem Spear Chain Bunny (Phase 2) 30246
