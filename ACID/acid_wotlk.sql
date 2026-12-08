@@ -4228,7 +4228,7 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 -- Tormek Stoneriver 16009
 -- Deliana 16013
 ('1601301','16013','11','0','100','0','0','0','0','0','0','0','57','2','35','0','0','0','0','0','0','0','0','0','Deliana - Enable Range Mode on Spawn'),
-('1601302','16013','9','0','100','1025','0','40','3000','4000','0','0','11','15228','1','256','0','0','0','0','0','0','0','0','Deliana - Cast Fireball');
+('1601302','16013','9','0','100','1025','0','40','3000','4000','0','0','11','15228','1','256','0','0','0','0','0','0','0','0','Deliana - Cast Fireball'),
 -- Garel Redrock 16070
 -- Kwee Q. Peddlefeet 16075
 -- Max Xim 19915
@@ -4277,6 +4277,12 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 -- Lynette Bracer 35025
 -- Farseer Eannu 35073
 -- Arcanist Laniria 35600
+-- Motivated Citizen 39466
+('3946601','39466','11','0','100','0','0','0','0','0','0','0','11','74034','0','0','11','73953','15','0','11','75420','0','0','Motivated Citizen - Cast Motivated, Motivate and Mounting Check on Spawn'),
+('3946602','39466','11','0','100','0','0','0','0','0','0','0','11','74071','15','0','54','0','0','20396','0','0','0','0','Motivated Citizen - Cast Motivate and Random Say on Spawn'),
+-- Motivated Citizen 39624
+('3962401','39624','11','0','100','0','0','0','0','0','0','0','11','74034','0','0','11','73953','15','0','11','75420','0','0','Motivated Citizen - Cast Motivated, Motivate and Mounting Check on Spawn'),
+('3962402','39624','11','0','100','0','0','0','0','0','0','0','11','74071','15','0','54','0','0','20396','0','0','0','0','Motivated Citizen - Cast Motivate and Random Say on Spawn');
 
 
 
