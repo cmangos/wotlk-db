@@ -7567,6 +7567,7 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 -- Prince Valanar 29107
 -- Prince Keleseth 29108
 -- Baron Rivendare 29109
+('2910901','29109','0','0','100','1025','3000','12000','10000','20000','0','0','11','15284','1','0','0','0','0','0','0','0','0','0','Baron Rivendare - Cast Cleave'),
 -- The Lich King 29110
 ('2911001','29110','1','0','100','1','0','100','45000','90000','0','0','54','0','0','20217','0','0','0','0','0','0','0','0','The Lich King - Random Say on OOC Timer'),
 -- Gothik the Harvester 29112
@@ -28756,6 +28757,7 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 ('2972008','29720','30','123','100','1','9','29772','0','0','0','0','53','20847','0','0','22','6','0','0','0','0','0','0','Vault Geist - START_RELAY_SCRIPT and Set Phase 6 on Receive AI Event Custom D (Phase 1)'),
 ('2972009','29720','30','0','100','1','10','29720','0','0','0','0','22','2','0','0','0','0','0','0','0','0','0','0','Vault Geist - Set Phase 2 on Receive AI Event Custom E (Phase 1)'),
 ('2972010','29720','1','125','100','1','3000','15000','15000','30000','0','0','53','-20341','0','0','0','0','0','0','0','0','0','0','Vault Geist - START_RELAY_SCRIPT (Random) on OOC Timer (Phase 1)'),
+-- Grand Admiral Westwind 29621 - npc_grand_admiral_westwind
 -- Rabid Cannibal 29722
 ('2972201','29722','0','0','100','1025','2300','8600','3600','8400','0','0','11','30639','1','0','0','0','0','0','0','0','0','0','Rabid Cannibal - Cast Carnivorous Bite'),
 ('2972202','29722','30','0','100','0','5','29722','0','0','0','0','22','1','0','0','0','0','0','0','0','0','0','0','Rabid Cannibal - Set Phase 1 on Receive AI Event Custom A'),
@@ -32996,6 +32998,7 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 ('3103602','31036','30','0','100','1','5','31036','0','0','0','0','1','33299','0','0','0','0','0','0','0','0','0','0','Commander Zanneth - Yell on first tower destroyed'),
 ('3103603','31036','30','0','100','1','6','31036','0','0','0','0','1','33300','0','0','0','0','0','0','0','0','0','0','Commander Zanneth - Yell on second tower destroyed'),
 ('3103604','31036','30','0','100','1','8','31036','0','0','0','0','1','33301','0','0','0','0','0','0','0','0','0','0','Commander Zanneth - Yell on third tower destroyed'),
+('3103605','31036','0','0','100','1025','3000','12000','10000','20000','0','0','11','15284','1','0','0','0','0','0','0','0','0','0','Commander Zanneth - Cast Cleave'),
 -- Sorceress Kaylana 31051
 -- Bowyer Randolph 31052
 -- Primalist Mulfort 31053
@@ -33006,6 +33009,7 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 ('3109102','31091','30','0','100','1','5','31091','0','0','0','0','1','33296','0','0','0','0','0','0','0','0','0','0','Commander Dardosh - Yell on first tower destroyed'),
 ('3109103','31091','30','0','100','1','6','31091','0','0','0','0','1','33297','0','0','0','0','0','0','0','0','0','0','Commander Dardosh - Yell on second tower destroyed'),
 ('3109104','31091','30','0','100','1','8','31091','0','0','0','0','1','33298','0','0','0','0','0','0','0','0','0','0','Commander Dardosh - Yell on third tower destroyed'),
+('3109105','31091','0','0','100','1025','3000','12000','10000','20000','0','0','11','15284','1','0','0','0','0','0','0','0','0','0','Commander Dardosh - Cast Cleave'),
 -- Hoodoo Master Fu'jin 31101
 -- Vieron Blazefeather 31102
 -- Siegesmith Stronghoof 31106
@@ -41205,6 +41209,7 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 ('2858402','28584','0','0','100','1029','0','6000','8000','12000','0','0','11','59182','1','0','0','0','0','0','0','0','0','0','Unbound Firestorm (Heroic) - Cast Lava Burst'),
 ('2858403','28584','2','0','100','1027','75','0','16000','22000','0','0','11','52624','0','0','0','0','0','0','0','0','0','0','Unbound Firestorm (Normal) - Cast Afterburn at 75% HP'),
 ('2858404','28584','2','0','100','1029','75','0','16000','22000','0','0','11','59183','0','0','0','0','0','0','0','0','0','0','Unbound Firestorm (Heroic) - Cast Afterburn at 75% HP'),
+-- General Bjarngrim 28586 - boss_bjarngrim
 -- Stormfury Revenant
 ('2882601','28826','0','0','100','1027','0','5000','17000','23000','0','0','11','53043','4','0','0','0','0','0','0','0','0','0','Stormfury Revenant (Normal) - Cast Electro Shock'),
 ('2882602','28826','0','0','100','1029','0','5000','17000','23000','0','0','11','59168','4','0','0','0','0','0','0','0','0','0','Stormfury Revenant (Heroic) - Cast Electro Shock'),
