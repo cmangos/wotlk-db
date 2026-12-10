@@ -336,10 +336,10 @@ INSERT INTO creature_addon (guid,mount,stand_state,sheath_state,pvp_flags,emote,
 UPDATE creature SET spawndist = 0, MovementType = 0 WHERE guid = 526301;
 UPDATE creature SET position_x = 6607.2485, position_y = -1792.8043, position_z = 1084.8699, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526298;
 UPDATE creature SET position_x = 7170.299, position_y = -1447.3514, position_z = 1015.2654, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526306;
-UPDATE creature SET position_x = 7327.8535, position_y = -1587.8401, position_z = 948.315, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526289;
-UPDATE creature SET position_x = 7334.6978, position_y = -1481.8912, position_z = 948.315, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526305;
-UPDATE creature SET position_x = 7334.6978, position_y = -1481.8912, position_z = 948.315, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526295;
-UPDATE creature SET position_x = 7436.533, position_y = -1280.687, position_z = 948.315, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526290;
+UPDATE creature SET position_x = 7327.8535, position_y = -1587.8401, position_z = 1019.7881, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526289;
+UPDATE creature SET position_x = 7322.3853, position_y = -1391.3588, position_z = 1030.9374, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526305;
+UPDATE creature SET position_x = 7534.368, position_y = -1192.6234, position_z = 1109.7566, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526295;
+UPDATE creature SET position_x = 7436.533, position_y = -1280.687, position_z = 1035.3633, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526290;
 UPDATE creature SET position_x = 7202.8057, position_y = -1459.1608, position_z = 960.2362, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526308;
 UPDATE creature SET position_x = 7313.184, position_y = -1221.4751, position_z = 952.9126, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526309;
 UPDATE creature SET position_x = 7458.4243, position_y = -1438.0033, position_z = 1005.1729, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 526302;
