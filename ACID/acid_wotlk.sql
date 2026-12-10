@@ -3299,6 +3299,15 @@ INSERT INTO `creature_ai_scripts` (`id`,`creature_id`,`event_type`,`event_invers
 ('1781203','17812','2','0','100','1025','50','0','8000','13000','0','0','11','19939','0','0','0','0','0','0','0','0','0','0','Champion Sunstriker - Cast Flash of Light at 50% HP'),
 -- Slain Outrunner 17849
 ('1784901','17849','11','0','100','0','0','0','0','0','0','0','11','29266','0','34','0','0','0','0','0','0','0','0','Slain Outrunner - Cast Permanent Feign Death on Spawn'),
+-- Power Source Invisible Bunny 17984 - the beam bunnies restart their Green Beam about every second, all together (pulsing beams)
+('1798401','-63690','1','0','100','1','1000','1000','1000','1000','0','0','11','31630','0','1','0','0','0','0','0','0','0','0','Power Source Invisible Bunny - Cast Green Beam OOC'),
+('1798402','-63691','1','0','100','1','1000','1000','1000','1000','0','0','11','31630','0','1','0','0','0','0','0','0','0','0','Power Source Invisible Bunny - Cast Green Beam OOC'),
+('1798403','-63692','1','0','100','1','1000','1000','1000','1000','0','0','11','31630','0','1','0','0','0','0','0','0','0','0','Power Source Invisible Bunny - Cast Green Beam OOC'),
+('1798404','-63694','1','0','100','1','1000','1000','1000','1000','0','0','11','31628','0','1','0','0','0','0','0','0','0','0','Power Source Invisible Bunny - Cast Green Beam OOC'),
+('1798405','-63695','1','0','100','1','1000','1000','1000','1000','0','0','11','31628','0','1','0','0','0','0','0','0','0','0','Power Source Invisible Bunny - Cast Green Beam OOC'),
+('1798406','-63697','1','0','100','1','1000','1000','1000','1000','0','0','11','31628','0','1','0','0','0','0','0','0','0','0','Power Source Invisible Bunny - Cast Green Beam OOC'),
+('1798407','-68000','1','0','100','1','1000','1000','1000','1000','0','0','11','31631','0','1','0','0','0','0','0','0','0','0','Power Source Invisible Bunny - Cast Green Beam OOC'),
+('1798408','-68266','1','0','100','1','1000','1000','1000','1000','0','0','11','31631','0','1','0','0','0','0','0','0','0','0','Power Source Invisible Bunny - Cast Green Beam OOC'),
 -- Kinamisa (18277) - NSR
 -- Sleyin (18926) - NSR
 -- Kyrenna 18929
