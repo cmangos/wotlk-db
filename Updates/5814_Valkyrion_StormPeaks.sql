@@ -31,7 +31,7 @@ UPDATE creature SET position_x = 7292.6606, position_y = 30.088541, position_z =
 UPDATE creature SET position_x = 7294.5884, position_y = -113.84896, position_z = 795.4308, orientation = 0.38397, spawndist = 0, MovementType = 0 WHERE guid = 525626;
 UPDATE creature SET position_x = 7380.9385, position_y = -50.60384, position_z = 797.5684, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 525629;
 UPDATE creature SET position_x = 7356.54, position_y = -95.89507, position_z = 791.313, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 525617;
-UPDATE creature SET position_x = 7313.1553, position_y = 91.67771, position_z = 95.238, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 525623;
+UPDATE creature SET position_x = 7313.1553, position_y = 91.67771, position_z = 795.238, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 525623;
 UPDATE creature SET position_x = 7349.2153, position_y = 61.030544, position_z = 797.8729, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 525610;
 UPDATE creature SET position_x = 7391.521, position_y = 164.95015, position_z = 787.2174, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 525611;
 UPDATE creature SET position_x = 7284.526, position_y = -6.594401, position_z = 775.0356, orientation = 0, spawndist = 0, MovementType = 3 WHERE guid = 525612;

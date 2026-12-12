@@ -90,6 +90,8 @@ FORCE_WAIT="${FORCE_WAIT_DEFAULT}"
 
 #possible search folder for core path
 DEFAULT_CORE_FOLDER="$EXPANSION_LC"
+# core folder name used by the installation guide, checked last
+GUIDE_CORE_FOLDER="mangos"
 
 # download backup address
 LAST_BACKUP_ADR="https://github.com/cmangos/${EXPANSION_LC}-db/releases/download/latest/${EXPANSION_LC}-all-backups.tar.gz"
@@ -367,13 +369,15 @@ function check_core_folders()
   true
 }
 
-# try to found CORE_PATH in current folder and parents folders.
-# will not search in root folder to avoid too much time for find
-# also limit search to 5 subfolder to not go too deep
-# if it fail CORE_PATH will remain empty
+# try to find CORE_PATH in the folders next to the current folder.
+# a folder named after the expansion is preferred to GUIDE_CORE_FOLDER
+# only the parent folder is listed: a deeper or higher search reads
+# whole folder trees, which is slow and makes OneDrive download the
+# files kept online
+# if it fails CORE_PATH will remain empty
 function try_set_core_path()
 {
-  currentFolder=$(pwd)
+  local parentFolder=$(dirname "$(pwd)")
 
   if [[ "$CORE_PATH" != "" ]]; then
     true
@@ -381,20 +385,23 @@ function try_set_core_path()
   fi
 
   IFS=$'\n'
-  #avoid searchinig in entire root
-  while [[ "$currentFolder" != "/" ]]; do
-    for foundfolder in $(find "$currentFolder" -mindepth 1 -maxdepth 5 -iname "*$DEFAULT_CORE_FOLDER*" -type d 2> /dev/null)
-    do
-      if [[ "$foundfolder" != "" ]]; then
-        if check_core_folders "$foundfolder"; then
-          CORE_PATH="${foundfolder}"
-          break
-        fi
+  for foundfolder in $(find "$parentFolder" -mindepth 1 -maxdepth 1 -iname "*$DEFAULT_CORE_FOLDER*" -type d 2> /dev/null)
+  do
+    if [[ "$foundfolder" != "" ]]; then
+      if check_core_folders "$foundfolder"; then
+        CORE_PATH="${foundfolder}"
+        break
       fi
-    done
-    currentFolder=$(dirname "$currentFolder")
+    fi
   done
   IFS="$OLDIFS"
+
+  if [[ "$CORE_PATH" = "" ]] && check_core_folders "$parentFolder/$GUIDE_CORE_FOLDER"; then
+    # the guide folder name does not tell the expansion: check the core project name
+    if grep -qF "project(CMaNGOS_${EXPANSION})" "$parentFolder/$GUIDE_CORE_FOLDER/CMakeLists.txt" 2> /dev/null; then
+      CORE_PATH="$parentFolder/$GUIDE_CORE_FOLDER"
+    fi
+  fi
 
   if [[ "$CORE_PATH" != "" ]]; then
     true
@@ -1803,7 +1810,10 @@ function create_and_fill_world_db()
 
   if [[ "${STATUS_WORLD_DB_FOUND}" = true ]]; then
     if [ ! -z $DB_WORLDDB_VERSION ]; then
-      backup_create "WORLD"
+      if ! backup_create "WORLD"; then
+        false
+        return
+      fi
     fi
   fi
 
@@ -1836,7 +1846,10 @@ function create_and_fill_char_db()
   fi
 
   if [ "${STATUS_CHAR_DB_FOUND}" = true ] && [ ! -z $DB_CHARDB_VERSION ]; then
-    backup_create "CHAR"
+    if ! backup_create "CHAR"; then
+      false
+      return
+    fi
   fi
 
   create_database "CHAR"
@@ -1862,7 +1875,10 @@ function create_and_fill_realm_db()
   fi
 
   if [ "${STATUS_REALM_DB_FOUND}" = true ] && [ ! -z $DB_REALMDB_VERSION ]; then
-    backup_create "REALM"
+    if ! backup_create "REALM"; then
+      false
+      return
+    fi
   fi
 
   create_database "REALM"
@@ -2109,7 +2125,7 @@ function print_last_backup_list()
     local fName=$(basename "$currFile")
     echo "$fName"
     ((count++))
-  done < <(printf '%s\n' backups/${EXPANSION_LC}-db_*.gz | sort -zVr)
+  done < <(printf '%s\n' backups/${EXPANSION_LC}-db_*.gz | sort -Vr)
   IFS="$OLDIFS"
 
   if [[ count -le 1 ]]; then
@@ -2195,7 +2211,6 @@ function build_backup_filename()
 # valid dbname: WORLD, CHAR, REALM, LOGS
 function backup_create()
 {
-  clear
   check_dbs_accessibility
   local compress=${2:-true}
   local filename=""
@@ -2210,7 +2225,7 @@ function backup_create()
   esac
 
   if ! build_backup_filename $1; then
-    echo ">>> ERROR: Unable to generate backup file name, some core version unavailable?"
+    echo ">>> ERROR: Unable to read '$dbname' core version, backup aborted!"
     false
     return
   fi
@@ -2334,6 +2349,7 @@ function backup_restore_all_last()
   local lastCharFile=""
   local lastRealmFile=""
   local lastLogsFile=""
+  local allGood=true
   IFS=$'\n'
   while read -r currFile; do
     if [ ! -f "${currFile}" ]; then
@@ -2384,12 +2400,20 @@ function backup_restore_all_last()
       break;
     fi
 
-  done < <(printf '%s\n' backups/${EXPANSION_LC}-db_*.gz | sort -zVr)
+  done < <(printf '%s\n' backups/${EXPANSION_LC}-db_*.gz | sort -Vr)
   IFS="$OLDIFS"
 
   for filename in "${filenames[@]}"; do
-    backup_restore_file "$filename" $1
+    if ! backup_restore_file "$filename" $1; then
+      allGood=false
+    fi
   done
+
+  if [ "$allGood" = false ]; then
+    false
+    return
+  fi
+  true
 }
 
 function backup_restore()
@@ -2413,7 +2437,7 @@ function backup_restore()
     echo "> ${count}) $fName"
     filenames+=("$currFile")
     ((count++))
-  done < <(printf '%s\n' backups/${EXPANSION_LC}-db_${1}_*.gz | sort -zVr)
+  done < <(printf '%s\n' backups/${EXPANSION_LC}-db_${1}_*.gz | sort -Vr)
   IFS="$OLDIFS"
   echo "> 9) Go to previous menu"
 
@@ -2772,7 +2796,6 @@ function auto_script_create_all()
   show_mysql_settings
 
   if [[ "$3" != "DeleteAll" ]]; then
-    clear
     if ! are_you_sure "DeleteAll"; then
       false
       return
@@ -2833,7 +2856,6 @@ function auto_script_create_all_db_and_user()
   show_mysql_settings
 
   if [[ "$3" != "DeleteAll" ]]; then
-    clear
     if ! are_you_sure "DeleteAll"; then
       false
       return
@@ -2916,15 +2938,30 @@ function auto_script_apply_core_update()
 # do a backup
 function auto_script_backup()
 {
+  local allGood=true
   show_mysql_settings
   echo
   echo "Starting to backup your database ..."
-  backup_create "WORLD"
-  if [[ "$1" = "full" ]];then
-    backup_create "CHAR"
-    backup_create "REALM"
-    backup_create "LOGS"
+  if ! backup_create "WORLD"; then
+    allGood=false
   fi
+  if [[ "$1" = "full" ]];then
+    if ! backup_create "CHAR"; then
+      allGood=false
+    fi
+    if ! backup_create "REALM"; then
+      allGood=false
+    fi
+    if ! backup_create "LOGS"; then
+      allGood=false
+    fi
+  fi
+
+  if [ "$allGood" = false ]; then
+    false
+    return
+  fi
+  true
 }
 
 # restore previous backup
@@ -2955,7 +2992,10 @@ function auto_script_restore()
     return
   fi
 
-  backup_restore_file $1 $2
+  if ! backup_restore_file $1 $2; then
+    false
+    return
+  fi
 
   true
 }
@@ -3060,7 +3100,9 @@ if [[ "$1" = "-Config" ]]; then
 fi
 
 if [[ "$1" = "-Backup" ]]; then
-  auto_script_backup $2
+  if ! auto_script_backup $2; then
+    exit 1
+  fi
   exit 0
 fi
 
