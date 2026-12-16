@@ -228,3 +228,7 @@ UPDATE `creature_template` SET `displayid2`='23087', `displayid3`='23088' WHERE 
 UPDATE `creature_template` SET `displayid2`='23094', `displayid3`='23095' WHERE `entry`='25569'; -- Sunblade Magister (1)
 UPDATE `creature_template` SET `displayid2`='23097', `displayid3`='23098' WHERE `entry`='25570'; -- Sunblade Physician (1)
 UPDATE `creature_template` SET `displayid2`='23091', `displayid3`='23092' WHERE `entry`='25567'; -- Sunblade Keeper (1)
+
+-- difficultyentry2/3
+UPDATE `creature_template` SET `displayid3`='0', WHERE `entry`='31999'; -- Grelkor (2)
+
