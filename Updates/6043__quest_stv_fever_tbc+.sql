@@ -3,7 +3,9 @@
 -- 1st wave silverback 2nd wave Konda 3rd wave Mokk.
 
 SET @CGUID := 180830;
+SET @STRINGID := 18010;
 SET @SGGUID := 18010;
+SET @CONDITIONID := 18010;
 
 DELETE FROM `creature` WHERE `guid` IN (@CGUID+2,@CGUID+3,@CGUID+5,@CGUID+6,@CGUID+7,@CGUID+8,@CGUID+10,@CGUID+11,@CGUID+12,@CGUID+13,@CGUID+14);
 -- Wave 1
